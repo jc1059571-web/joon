@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG 그램 - 가벼움의 혁신</title>
+    <style>
+        /* 기본 폰트 및 리셋 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Roboto', sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 공통 레이아웃 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* 헤더 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a0a0a0;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            text-align: center;
+            padding: 180px 0 100px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            background-color: #fff;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* 기능 소개 */
+        .intro-features {
+            text-align: center;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .intro-card {
+            padding: 40px;
+            background: #fdfdfd;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .intro-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* 토글 영역 (상세 기능) */
+        .more-details {
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+
+        .toggle-btn {
+            background-color: #333;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .toggle-btn:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+
+        #featureContent {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        #featureContent.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-item {
+            border-left: 4px solid #c3cfe2;
+            padding-left: 20px;
+        }
+
+        /* 후기 섹션 */
+        .reviews {
+            background-color: #fff;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            font-size: 15px;
+            border-top: 5px solid #c3cfe2;
+        }
+
+        .review-author {
+            margin-top: 20px;
+            font-weight: 700;
+            color: #777;
+        }
+
+        /* CTA 섹션 */
+        .cta {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), #c3cfe2;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #fff;
+            color: #333;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #f0f0f0;
+            box-shadow: 0 10px 20px rgba(255,255,255,0.2);
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1a1a1a;
+            color: #999;
+            padding: 60px 0;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-info h4 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            color: #999;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 18px; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 헤더 (최상단 메뉴 포함) -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">LG gram</div>
+                <ul class="nav-links">
+                    <li><a href="#intro">제품 소개</a></li>
+                    <li><a href="#details">기능 보기</a></li>
+                    <li><a href="#reviews">후기</a></li>
+                    <li><a href="https://example.com/qna">문의하기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. 제품 이미지 및 주요 특징 소개 -->
+    <section id="intro" class="hero">
+        <div class="container">
+            <h1>가벼움, 그 이상의 한계</h1>
+            <p>언제 어디서나 당신의 영감이 멈추지 않도록. 세상에서 가장 가벼운 동반자, LG 그램.</p>
+            
+            <!-- 실제 로컬 이미지 '메인.jpg' 사용 -->
+            <div class="hero-image">
+                <img src="메인.jpg" alt="LG 그램 노트북 메인 이미지">
+            </div>
+            
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>유려한 외관</h3>
+                    <p>심플하면서도 고급스러운 실버 컬러와 견고한 바디 디자인.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>초슬림 베젤</h3>
+                    <p>화면 가득 채워지는 압도적 몰입감, 컴팩트한 사이즈의 비밀.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>가벼움의 혁신</h3>
+                    <p>한 손으로 가볍게, 가방 속 무게감을 잊게 만드는 마법.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 기능 더보기 동적 영역 -->
+    <section id="details" class="more-details">
+        <div class="container">
+            <h2>상세 사양 및 기능</h2>
+            <p style="margin-bottom: 40px; color: #777;">LG 그램만의 특별한 기술력을 확인해 보세요.</p>
+            
+            <button class="toggle-btn" onclick="toggleFeatures()" id="toggleBtn">기능 더보기 ↓</button>
+            
+            <div id="featureContent">
+                <div class="detail-list">
+                    <div class="detail-item">
+                        <h4>최신 고성능 프로세서</h4>
+                        <p>멀티태스킹부터 고사양 작업까지 끊김 없는 강력한 퍼포먼스.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>고화질 디스플레이</h4>
+                        <p>생생한 색감과 밝은 화면으로 야외에서도 선명하게.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>대용량 배터리</h4>
+                        <p>하루 종일 충전 걱정 없이 자유로운 모바일 라이프.</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>다양한 포트 구성</h4>
+                        <p>가벼운 무게에도 타협하지 않은 연결 편의성.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 사용 예시 또는 후기 -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;">사용자 후기</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <p>"노트북이 이렇게 가벼울 수 있나요? 카페에서 작업할 때 가방이 너무 가벼워서 좋아요."</p>
+                    <p class="review-author">대학생 김*현님</p>
+                </div>
+                <div class="review-card">
+                    <p>"베젤이 정말 얇아서 영화 볼 때 몰입감이 최고입니다. 디자인도 질리지 않아요."</p>
+                    <p class="review-author">프리랜서 이*준님</p>
+                </div>
+                <div class="review-card">
+                    <p>"출장이 잦은 직업이라 무게가 제일 중요했는데, 그램은 제 인생 최고의 노트북입니다."</p>
+                    <p class="review-author">직장인 박*영님</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CTA 버튼이 포함된 마무리 섹션 -->
+    <section class="cta">
+        <div class="container">
+            <h2>지금 당신의 일상을 가볍게 만드세요</h2>
+            <p>구매 상담 및 제품 문의는 아래 버튼을 클릭해 주세요.</p>
+            <a href="https://example.com/qna" class="cta-btn">문의하기</a>
+        </div>
+    </section>
+
+    <!-- 6. 푸터 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h4>LG 그램 프로모션</h4>
+                    <p>본 페이지는 LG 그램 제품 홍보를 위한 가상의 랜딩페이지입니다.</p>
+                    <p>문의: contact@example.com | 02-1234-5678</p>
+                </div>
+                <div class="social-links">
+                    <h4>Follow Us</h4>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Youtube</a>
+                </div>
+            </div>
+            <div style="margin-top: 40px; border-top: 1px solid #333; padding-top: 20px; text-align: center;">
+                <p>&copy; 2024 LG gram Showcase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 자바스크립트 -->
+    <script>
+        function toggleFeatures() {
+            const content = document.getElementById('featureContent');
+            const btn = document.getElementById('toggleBtn');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                btn.innerText = '기능 더보기 ↓';
+            } else {
+                content.classList.add('active');
+                btn.innerText = '접기 ↑';
+                // 펼쳐질 때 자연스럽게 해당 섹션으로 스크롤 이동
+                setTimeout(() => {
+                    content.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
